@@ -33,6 +33,8 @@
     "accessibility.underlineLinks": true,
     "chat.agent.enabled": true,
     "chat.editing.autoAcceptDelay": 0,
+    "chat.editing.confirmEditRequestRemoval": false,
+    "chat.editing.confirmEditRequestRetry": false,
     "debug.allowBreakpointsEverywhere": true,
     "debug.console.closeOnEnd": true,
     "debug.enableStatusBarColor": true,
@@ -57,10 +59,10 @@
     "editor.codeActionWidget.includeNearbyQuickFixes": true,
     "editor.cursorBlinking": "solid",
     "editor.folding": false,
-    "editor.fontFamily": "'Cascadia Code', 'CaskaydiaCove Nerd Font' , Menlo, Monaco, 'Courier New', monospace",
+    "editor.fontFamily": "'CaskaydiaCove Nerd Font', Cascadia Menlo, Monaco, 'Courier New', monospace",
     "editor.fontLigatures": false,
-    // "editor.fontSize": 12,
-    "editor.formatOnSave": true,
+    "editor.fontSize": 13,
+    "editor.formatOnSave": false,
     "editor.guides.indentation": false,
     "editor.inlayHints.enabled": "on",
     "editor.inlineSuggest.edits.showCollapsed": true,
@@ -150,21 +152,25 @@
         "tags": true,
         "worktrees": true
     },
+    "grunt.autoDetect": "on",
     "js/ts.updateImportsOnFileMove.enabled": "always",
+    "jupyter.askForKernelRestart": false,
+    "notebook.codeActionsOnSave": {
+        "source.addMissingImports": "explicit",
+        "source.fixAll": "explicit",
+        "source.organizeImports": "explicit"
+    },
     "python.analysis.autoFormatStrings": true,
     "python.analysis.autoImportCompletions": true,
     "python.analysis.diagnosticMode": "workspace",
-    "python.analysis.diagnosticsSource": "Pylance + Pyrefly",
+    "python.analysis.diagnosticsSource": "Pylance",
     "python.analysis.enablePytestSupport": true,
     "python.analysis.includeAliasesFromUserFiles": true,
     "python.analysis.inlayHints.functionReturnTypes": true,
     "python.analysis.inlayHints.pytestParameters": true,
     "python.analysis.supportDocstringTemplate": true,
     "python.analysis.typeCheckingMode": "standard",
-    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
-    "python.languageServer": "None",
     "python.pyrefly.diagnosticMode": "workspace",
-    "chat.disableAIFeatures": true,
     "python.terminal.activateEnvironment": false,
     "redhat.telemetry.enabled": false,
     "search.quickOpen.includeHistory": false,
@@ -173,32 +179,13 @@
     "security.allowedUNCHosts": [
         "dzag.vrnet"
     ],
+    "security.promptForRemoteFileProtocolHandling": false,
+    "security.workspace.trust.untrustedFiles": "open",
     "terminal.integrated.defaultProfile.linux": "fish",
-    // "terminal.integrated.confirmOnKill": "never",
-    // "terminal.integrated.defaultProfile.osx": "fish",
     "terminal.integrated.enableMultiLinePasteWarning": "never",
     "terminal.integrated.fontLigatures.enabled": false,
-    "terminal.integrated.profiles.linux": {
-        "tmux-main": {
-            "args": [
-                "new-session",
-                "-A",
-                "-s",
-                "main"
-            ],
-            "icon": "terminal-tmux",
-            "path": "tmux"
-        },
-        "zellij-main": {
-            "args": [
-                "attach",
-                "--create",
-                "main"
-            ],
-            "icon": "terminal-tmux",
-            "path": "/home/user/.local/share/mise/installs/zellij/latest/zellij"
-        }
-    },
+    "terminal.integrated.persistentSessionScrollback": 10000,
+    "terminal.integrated.scrollback": 100000,
     // "terminal.integrated.fontSize": 12,
     // "terminal.integrated.persistentSessionScrollback": 10000,
     // "terminal.integrated.scrollback": 10000,
