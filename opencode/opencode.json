@@ -1,8 +1,5 @@
 {
     "$schema": "https://opencode.ai/config.json",
-    "plugin": [
-        "opencode-gemini-auth@latest"
-    ],
     "model": "google/gemini-3.8-flash",
     "provider": {
         "google": {
@@ -13,6 +10,36 @@
                 "gemini-3.8-flash": {
                     "name": "Gemini 3.8 Flash"
                 }
+            }
+        }
+    },
+    "plugins": [
+        "github:michael-denyer/pstack-claude#main",
+        "opencode-gemini-auth@latest"
+    ],
+    "instructions": [
+        "/home/user/.config/opencode/pstack-models.md"
+    ],
+    "mcp": {
+        "playwright": {
+            "type": "local",
+            "command": [
+                "npx",
+                "-y",
+                "@playwright/mcp@latest",
+                "--headless",
+                "--isolated",
+                "--no-sandbox"
+            ],
+            "environment": {
+                "NPM_CONFIG_GLOBALCONFIG": "/etc/npmrc",
+                "NODE_EXTRA_CA_CERTS": "/etc/ssl/certs/ca-certificates.crt",
+                "http_proxy": "http://185.46.212.90:9400",
+                "https_proxy": "http://185.46.212.90:9400",
+                "HTTP_PROXY": "http://185.46.212.90:9400",
+                "HTTPS_PROXY": "http://185.46.212.90:9400",
+                "no_proxy": ".dzbank.services,.vrnet,.goog,.googleapis.com,.gcr.io,.pkg.dev,.run.app,.cloudfunctions.net,.cloudworkstations.dev,.svc.cluster.local,.metadata.google.internal,.appengine.google.com,.appspot.com,.composer.cloud.google.com,.composer.googleusercontent.com,.dl.google.com,.notebooks.cloud.google.com,.notebooks.googleusercontent.com,.packages.cloud.google.com,.aiplatform-notebook.cloud.google.com,.aiplatform-notebook.googleusercontent.com,.backupdr.cloud.google.com,.backupdr.googleusercontent.com,.cloudproxy.app,.datafusion.cloud.google.com,.datafusion.googleusercontent.com,.dataproc.googleusercontent.com,.gstatic.com,.kernels.googleusercontent.com,.source.developers.google.com,.azmk8s.io,.azurecr.io,.vault.azure.net,.core.windows.net,.blob.core.windows.net,.documents.azure.com,.azurewebsites.net,localhost,192.168.0.0/16,172.16.0.0/12,10.0.0.0/8,169.254.169.254,100.64.0.0/10,127.0.0.1,::1",
+                "NO_PROXY": ".dzbank.services,.vrnet,.goog,.googleapis.com,.gcr.io,.pkg.dev,.run.app,.cloudfunctions.net,.cloudworkstations.dev,.svc.cluster.local,.metadata.google.internal,.appengine.google.com,.appspot.com,.composer.cloud.google.com,.composer.googleusercontent.com,.dl.google.com,.notebooks.cloud.google.com,.notebooks.googleusercontent.com,.packages.cloud.google.com,.aiplatform-notebook.cloud.google.com,.aiplatform-notebook.googleusercontent.com,.backupdr.cloud.google.com,.backupdr.googleusercontent.com,.cloudproxy.app,.datafusion.cloud.google.com,.datafusion.googleusercontent.com,.dataproc.googleusercontent.com,.gstatic.com,.kernels.googleusercontent.com,.source.developers.google.com,.azmk8s.io,.azurecr.io,.vault.azure.net,.core.windows.net,.blob.core.windows.net,.documents.azure.com,.azurewebsites.net,localhost,192.168.0.0/16,172.16.0.0/12,10.0.0.0/8,169.254.169.254,100.64.0.0/10,127.0.0.1,::1"
             }
         }
     }

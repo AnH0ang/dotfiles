@@ -61,3 +61,11 @@
 [user]
 	email = an.hoang@dzbank.de
 	name = An Hoang
+
+[credential "https://github.com"]
+	helper = 
+	helper = !/home/user/.local/share/mise/installs/gh/2.105.0/gh_2.105.0_linux_amd64/bin/gh auth git-credential
+
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/home/user/.local/share/mise/installs/gh/2.105.0/gh_2.105.0_linux_amd64/bin/gh auth git-credential
