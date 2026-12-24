@@ -2,6 +2,9 @@
 yes = true
 
 [tools]
+node = "latest"
 pre-commit = "latest"
+python = "latest"
+rust = "latest"
 usage = "latest"
 uv = "latest"

@@ -5,19 +5,31 @@
     // \__ \  __/ |_| |_| | | | | (_| \__ \_ | \__ \ (_) | | | |
     // |___/\___|\__|\__|_|_| |_|\__, |___(_)/ |___/\___/|_| |_|
     //                           |___/     |__/
+    "[dockercompose]": {
+        "editor.defaultFormatter": "ms-azuretools.vscode-containers"
+    },
     "[fish]": {
         "editor.defaultFormatter": "bmalehorn.vscode-fish"
     },
     "[html]": {
         "editor.defaultFormatter": "oxc.oxc-vscode"
     },
+    "[jsonc]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
     "[just]": {
         "editor.defaultFormatter": "nefrob.vscode-just-syntax"
+    },
+    "[markdown]": {
+        "editor.defaultFormatter": "yzhang.markdown-all-in-one"
     },
     "[python]": {
         "editor.defaultFormatter": "charliermarsh.ruff"
     },
-    "[typescriptreact]": {
+    "[toml]": {
+        "editor.defaultFormatter": "tamasfe.even-better-toml"
+    },
+    "[typescript]": {
         "editor.defaultFormatter": "oxc.oxc-vscode"
     },
     "[typst]": {
@@ -30,8 +42,6 @@
     },
     "accessibility.underlineLinks": true,
     "chat.agent.maxRequests": 1000,
-    "chat.tools.global.autoApprove": true,
-    "chat.tools.terminal.autoReplyToPrompts": true,
     "chat.viewSessions.orientation": "stacked",
     "debug.allowBreakpointsEverywhere": true,
     "debug.breakpointsView.presentation": "tree",
@@ -47,6 +57,8 @@
     "diffEditor.ignoreTrimWhitespace": false,
     "diffEditor.useInlineViewWhenSpaceIsLimited": false,
     "diffEditor.wordWrap": "off",
+    "docker.extension.enableComposeLanguageServer": false,
+    "docker.lsp.experimental.scout.criticalHighVulnerabilities": false,
     "editor.accessibilitySupport": "off",
     "editor.codeActionsOnSave": {
         "source.addMissingImports": "explicit",
@@ -92,6 +104,9 @@
     "explorer.incrementalNaming": "smart",
     "explorer.openEditors.sortOrder": "fullPath",
     "extensions.ignoreRecommendations": true,
+    "files.associations": {
+        "*.css": "tailwindcss"
+    },
     "files.exclude": {
         "**/__pycache__": true,
         "**/.mypy_cache": true,
@@ -117,7 +132,6 @@
     "gitlens.ai.model": "vscode",
     "gitlens.ai.vscode.model": "copilot:gpt-4.1",
     "gitlens.codeLens.enabled": false,
-    "inlineChat.enableV2": true,
     "inlineChat.notebookAgent": true,
     "json.schemaDownload.trustedDomains": {
         "https://developer.microsoft.com/json-schemas/": true,
@@ -143,16 +157,10 @@
     "notebook.output.scrolling": true,
     "notebook.output.textLineLimit": 20,
     "notebook.showCellStatusBar": "visible",
-    // "python.analysis.autoFormatStrings": true,
-    // "python.analysis.autoImportCompletions": true,
-    // "python.analysis.diagnosticMode": "workspace",
-    // "python.analysis.enablePytestSupport": true,
-    // "python.analysis.includeAliasesFromUserFiles": true,
-    // "python.analysis.inlayHints.functionReturnTypes": true,
-    // "python.analysis.inlayHints.pytestParameters": true,
-    // "python.analysis.languageServerMode": "full",
-    // "python.analysis.supportDocstringTemplate": true,
-    // "python.analysis.typeCheckingMode": "standard",
+    "oxc.configPath": "${workspaceFolder}/frontend/.oxlintrc.json",
+    "oxc.fmt.configPath": "${workspaceFolder}/frontend/.oxfmtrc.json",
+    "python.languageServer": "Default",
+    "python.pyrefly.diagnosticMode": "workspace",
     "search.smartCase": true,
     "security.promptForRemoteFileProtocolHandling": false,
     "security.workspace.trust.untrustedFiles": "open",
@@ -168,7 +176,7 @@
     "testing.defaultGutterClickAction": "debug",
     "testing.followRunningTest": false,
     "testing.showCoverageInExplorer": false,
-    "typos.config": "~/.config/typos/typos.toml",
+    "update.showReleaseNotes": false,
     "vim.camelCaseMotion.enable": true,
     "vim.easymotion": true,
     "vim.highlightedyank.duration": 300,
@@ -368,28 +376,6 @@
     ],
     "vim.targets.enable": true,
     "vim.useSystemClipboard": true,
-    "vim.visualModeKeyBindingsNonRecursive": [
-        {
-            "before": [
-                "<space>"
-            ],
-            "commands": [
-                "vspacecode.space"
-            ]
-        },
-        {
-            "before": [
-                ","
-            ],
-            "commands": [
-                "vspacecode.space",
-                {
-                    "args": "m",
-                    "command": "whichkey.triggerKey"
-                }
-            ]
-        }
-    ],
     "vim.visualstar": true,
     "vspacecode.bindingOverrides": [
         {
@@ -744,6 +730,7 @@
     "window.zoomLevel": 0.5,
     "workbench.activityBar.iconClickBehavior": "toggle",
     "workbench.activityBar.location": "hidden",
+    "workbench.browser.searchEngine": "google",
     "workbench.colorCustomizations": {
         "editor.lineHighlightBackground": "#DDB10030"
     },

@@ -1,3 +1,5 @@
 .mise.toml
 .ruff.toml
 .venv
+
+**/.claude/settings.local.json

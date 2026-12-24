@@ -23,8 +23,7 @@ repos:
     hooks:
       - id: dump-brewfile
         name: Dump Brewfile
-        # homebrew/Brewfile is punkt's link to the Brewfile of this machine;
-        # a machine without Homebrew has nothing to dump.
-        entry: sh -c 'command -v brew >/dev/null || exit 0; brew bundle dump --force --file "$HOME/.config/homebrew/Brewfile"'
+        # entry: sh -c 'command -v brew >/dev/null || exit 0; brew bundle dump --force --file "$HOME/.config/homebrew/Brewfile"'
+        entry: zsh -c "brew bundle dump --force --file $HOME/.config/homebrew/Brewfile"
         language: system
         pass_filenames: false
