@@ -1,14 +1,11 @@
 [core]
-    pager = delta
-    excludesfile = ~/.config/git/gitignore
     ignorecase = false
 
+# local is rendered by punkt from local.tmpl: the identity of this machine,
+# and what only this kind of machine has.
 [include]
     path = aliases
-    path = user
-
-[init]
-    defaultBranch = main
+    path = local
 
 [commit]
     verbose = true
@@ -47,9 +44,6 @@
 [rebase]
     autoStash = true
 
-[interactive]
-    diffFilter = delta --color-only
-
 [fetch]
     prune = true
     pruneTags = true
@@ -64,16 +58,5 @@
 [help]
     autocorrect = prompt
 
-[delta]
-    navigate = true
-    side-by-side = true
-    search-loopback = true
-
 [color]
     ui = true
-
-[filter "lfs"]
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
-	process = git-lfs filter-process
-	required = true

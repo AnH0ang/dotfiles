@@ -30,15 +30,12 @@ if status is-interactive
     bind -M insert ctrl-p up-or-search
 
     # aliases
-    bind -M insert ctrl-l yazi-cd
-    bind -M insert ctrl-o z-cd
-    bind -M insert ctrl-g fzf-cd
+    bind -M insert ctrl-l ycd
+    bind -M insert ctrl-o zcd
+    bind -M insert ctrl-g fcd
     bind -M insert ctrl-e edit_command_buffer
-
-    # Simplify prompt
-    # function fish_prompt
-    #     string join '' -- (set_color green) (prompt_pwd) (set_color normal) ' > '
-    # end
+    command -q workmux; and bind -M insert ctrl-x fworkmux
+    functions -q _atuin_ai_resume; and bind -M insert ctrl-] _atuin_ai_resume
 
     # Remove mode indicator
     function fish_mode_prompt

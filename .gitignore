@@ -1,7 +1,96 @@
+# ~/.config holds far more than dotfiles, and some of it is secret. Nothing is
+# tracked unless its top-level entry is listed here.
+/*
+!/.gitignore
+!/.pre-commit-config.yaml
+!/LICENSE
+!/README.md
+!/aichat/
+!/atuin/
+!/autostart/
+!/bat/
+!/bin/
+!/bootstrap.sh
+!/direnv/
+!/dust/
+!/fish/
+!/gemini/
+!/gh/
+!/ghostty/
+!/git/
+!/glab-cli/
+!/herdr/
+!/hidutil/
+!/homebrew/
+!/htop/
+!/ideavim/
+!/k9s/
+!/karabiner/
+!/kube/
+!/lazydocker/
+!/lazygit/
+!/marimo/
+!/mise/
+!/mise.toml
+!/nushell/
+!/nvim/
+!/opencode/
+!/pip/
+!/powershell/
+!/punkt/
+!/python/
+!/raycast/
+!/readline/
+!/ruff/
+!/shell/
+!/ssh/
+!/starship/
+!/tanstack/
+!/tmux/
+!/topgrade.d/
+!/typos/
+!/uv/
+!/vscode/
+!/workmux/
+!/yazi/
+!/zellij/
+!/zsh/
+
 .DS_Store
 
-# docker
-cagent
+# punkt: this machine's settings, its state and the installer's receipt
+/punkt/local.yaml
+/punkt/local.*.yaml
+!/punkt/local.example.yaml
+/punkt/state/
+/punkt/punkt-receipt.json
+
+# punkt links <file>.<flavor> to these, or renders them from <file>.tmpl
+/atuin/config.toml
+/fish/conf.d/gcp.fish
+/fish/conf.d/profile.fish
+/git/local
+/homebrew/Brewfile
+/k9s/config.yaml
+/mise/config.toml
+/tmux/tmux.conf
+/zellij/config.kdl
+/zellij/layouts/default.kdl
+/powershell/profile.ps1
+/vscode/settings.windows.jsonc
+
+# tools only the workstation configures: only <file>.workstation is tracked
+glab-cli/*
+!glab-cli/*.workstation
+herdr/*
+!herdr/*.workstation
+opencode/*
+!opencode/*.workstation
+!opencode/*.tmpl
+uv/*
+!uv/*.workstation
+workmux/*
+!workmux/*.workstation
 
 # nushell
 nushell/history.txt
@@ -11,19 +100,12 @@ aichat/*
 !aichat/roles
 !aichat/roles/*.yaml
 
-# iterm
-iterm2/*
-!iterm2/*.plist
-
 # raycast
 raycast/*
 !raycast/scripts
 
 # tmux
 tmux/plugins
-
-# op
-op
 
 # zsh
 zsh/*
@@ -38,40 +120,21 @@ ssh/*
 !ssh/conf.d
 ssh/conf.d/*
 !ssh/conf.d/.gitkeep
-!ssh/sshd_config
+!ssh/sshd_config.d
 
 # lazygit
 lazygit/*
 !lazygit/config.yml
 
-# rye
-rye/*
-!rye/config.toml
-
 gh/*
-!gh/config.yml
-
-poetry/*
-!poetry/config.toml
-
-github-copilot
-
-# zed
-zed/*
-!zed/settings.json
-
-#gcloud
-gcloud/*
+!gh/config.yml.*
 
 # fish
 fish/fish_variables
 fish/completions/*
 !fish/completions/kedro.fish
-!fish/completions/poetry.fish
 !fish/completions/marimo.fish
 
 # karabiner
 karabiner/*
 !karabiner/karabiner.json
-
-ngrok/*

@@ -33,6 +33,13 @@ complete -c gsutil -f -a '(__fish_argcomplete_complete gsutil)'" >"$completions_
     end
 end
 
+if command -q herdr
+    set cache_file "$completions_dir/herdr.fish"
+    if not test -f "$cache_file"
+        herdr completion fish >"$cache_file" 2>/dev/null; or rm -f "$cache_file"
+    end
+end
+
 if command -q marimo
     set cache_file "$completions_dir/marimo.fish"
     if not test -f "$cache_file"

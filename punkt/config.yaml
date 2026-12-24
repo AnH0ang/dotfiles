@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/AnH0ang/punkt/HEAD/schema/config.json
+# punkt: ~/.config is the repo, and this file lists the exceptions.
+version: 1
+
+vars:
+  # A file that differs per machine is tracked as <file>.<flavor>, and punkt
+  # links the one this machine uses to <file>.
+  flavor: default
+  # homebrew/Brewfile.<brewfile> is the Brewfile of this machine.
+  brewfile: macbook
+  git:
+    name: An Hoang
+    email: anhoang31415@gmail.com
+  # What belongs to the employer: project ids, host names, proxies. None of it
+  # is in this repo. A machine that needs it sets it in punkt/local.yaml, as
+  # punkt/local.example.yaml shows.
+  work: {}
+
+# One profile per machine: `punkt profile use <name>`.
+# Without a profile a machine gets what the macbook gets.
+profiles:
+  macbook: {}
+  macmini:
+    vars:
+      brewfile: macmini
+  workstation:
+    vars:
+      flavor: workstation
+  # Windows, with punkt running in WSL. The Windows home is taken to be
+  # /mnt/c/Users/<WSL user>; if it is not, set `windows_home` under `vars:` in
+  # punkt/local.yaml.
+  window: {}
+
+links:
+  # --- One variant per machine: <file>.<flavor> -> <file> -------------------
+  "fish/conf.d/profile.fish.{{ flavor }}": fish/conf.d/profile.fish
+  "gh/config.yml.{{ flavor }}": gh/config.yml
+  "k9s/config.yaml.{{ flavor }}": k9s/config.yaml
+  "mise/config.toml.{{ flavor }}": mise/config.toml
+  "tmux/tmux.conf.{{ flavor }}": tmux/tmux.conf
+  "zellij/config.kdl.{{ flavor }}": zellij/config.kdl
+  "zellij/layouts/default.kdl.{{ flavor }}": zellij/layouts/default.kdl
+
+  "homebrew/Brewfile.{{ brewfile }}":
+    to: homebrew/Brewfile
+    when: os == "macos"
+
+  # --- Tools only the workstation configures: <file>.workstation -> <file> --
+  "glab-cli/*.workstation":
+    to: "glab-cli/{{ stem }}"
+    when: profile.workstation
+  "herdr/*.workstation":
+    to: "herdr/{{ stem }}"
+    when: profile.workstation
+  "opencode/*.workstation":
+    to: "opencode/{{ stem }}"
+    when: profile.workstation
+  "uv/*.workstation":
+    to: "uv/{{ stem }}"
+    when: profile.workstation
+  "workmux/*.workstation":
+    to: "workmux/{{ stem }}"
+    when: profile.workstation
+
+  # --- macOS: files that live outside ~/.config -----------------------------
+  shell/profile:
+    to: [~/.profile, ~/.zprofile]
+    when: os == "macos"
+  ssh:
+    to: ~/.ssh
+    when: os == "macos"
+  ssh/sshd_config.d/000-local.conf:
+    to: /etc/ssh/sshd_config.d/000-local.conf
+    copy: true
+    sudo: true
+    mode: "0644"
+    when: os == "macos"
+  vscode/settings.jsonc:
+    to: ~/Library/Application Support/Code/User/settings.json
+    when: os == "macos"
+  vscode/keybindings.jsonc:
+    to: ~/Library/Application Support/Code/User/keybindings.json
+    when: os == "macos"
+  vscode/mcp.jsonc:
+    to: ~/Library/Application Support/Code/User/mcp.json
+    when: os == "macos"
+
+  # --- Workstation: files that live outside ~/.config -----------------------
+  vscode/settings.workstation.jsonc:
+    to: ~/.vscode-server/data/Machine/settings.json
+    when: profile.workstation
+  vscode/keybindings.workstation.jsonc:
+    to: ~/.vscode-server/data/Machine/keybindings.json
+    when: profile.workstation
+  gemini/settings.json:
+    to: ~/.gemini/settings.json
+    when: profile.workstation
+  # Gemini reads the same instructions as opencode.
+  opencode/AGENTS.md:
+    to: ~/.gemini/GEMINI.md
+    when: profile.workstation
+  kube:
+    to: ~/.kube
+    when: profile.workstation
+
+  # --- Windows: VS Code cannot follow a WSL symlink, so these are copies ----
+  vscode/settings.windows.jsonc:
+    to: "{{ windows_home | default('/mnt/c/Users/' ~ user) }}/AppData/Roaming/Code/User/settings.json"
+    copy: true
+    when: profile.window
+  vscode/keybindings.windows.jsonc:
+    to: "{{ windows_home | default('/mnt/c/Users/' ~ user) }}/AppData/Roaming/Code/User/keybindings.json"
+    copy: true
+    when: profile.window
+
+# Templates render everywhere unless they are listed here. These read the
+# `work` values, so they render only where punkt/local.yaml provides them.
+templates:
+  files:
+    fish/conf.d/gcp.fish.tmpl:
+      when: profile.workstation
+    opencode/AGENTS.md.tmpl:
+      when: profile.workstation
+    opencode/opencode.json.tmpl:
+      when: profile.workstation
+    powershell/profile.ps1.tmpl:
+      when: profile.window
+    vscode/settings.windows.jsonc.tmpl:
+      when: profile.window
+
+hooks:
+  before:
+    # A Mac set up before the drop-in has /etc/ssh/sshd_config linked to a file
+    # that this repo no longer has. Put the file macOS ships back in its place.
+    - name: sshd-stock-config
+      run: |
+        [ -L /etc/ssh/sshd_config ] || exit 0
+        stock=/System/Library/Templates/Data/private/etc/ssh/sshd_config
+        [ -f "$stock" ] || { echo "no stock sshd_config at $stock" >&2; exit 1; }
+        sudo rm /etc/ssh/sshd_config && sudo cp "$stock" /etc/ssh/sshd_config
+      when: os == "macos"
+  after:
+    - name: brew-bundle
+      run: /opt/homebrew/bin/brew bundle install --file=homebrew/Brewfile.{{ brewfile }}
+      watch: [homebrew/Brewfile.macbook, homebrew/Brewfile.macmini]
+      when: os == "macos"
+    - name: mise-install
+      run: /opt/homebrew/bin/mise install
+      watch: mise/config.toml.default
+      when: os == "macos"
+    - name: hushlogin
+      run: touch ~/.hushlogin
+      when: os == "macos"
+    - name: fish-login-shell
+      run: |
+        grep -qx /opt/homebrew/bin/fish /etc/shells || echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells >/dev/null
+        [ "$SHELL" = /opt/homebrew/bin/fish ] || chsh -s /opt/homebrew/bin/fish
+      when: os == "macos"
+    - name: macos-defaults
+      run: punkt/hooks/macos-defaults.sh
+      when: os == "macos"
+    # The workstation keeps only the home directory across restarts, so this
+    # runs on every apply and does nothing when all is in place.
+    - name: workstation-setup
+      run: |
+        rm -f ~/.local/bin/uv ~/.local/bin/uvx
+        command -v file >/dev/null || { sudo apt update && sudo apt install --yes file; }
+      always: true
+      when: profile.workstation

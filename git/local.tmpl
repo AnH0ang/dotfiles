@@ -1,0 +1,16 @@
+[user]
+    name = {{ git.name }}
+    email = {{ git.email }}
+{% if os == "macos" %}
+[include]
+    path = macos
+{% endif %}
+{%- if profile.workstation %}
+[credential "https://github.com"]
+    helper =
+    helper = !{{ home }}/.local/share/mise/shims/gh auth git-credential
+
+[credential "https://gist.github.com"]
+    helper =
+    helper = !{{ home }}/.local/share/mise/shims/gh auth git-credential
+{% endif %}

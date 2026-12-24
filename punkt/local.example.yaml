@@ -1,0 +1,33 @@
+# punkt/local.yaml belongs to one machine and is never committed. It names the
+# profile of the machine and holds what must not be in the repo. Copy the part
+# that fits, and replace the values.
+
+# --- workstation -------------------------------------------------------------
+profiles: [workstation]
+
+vars:
+  git:
+    email: me@employer.example
+  work:
+    gcp_project: my-gcp-project
+    gcp_location: europe-west3
+    # for the MCP servers of opencode
+    proxy: http://proxy.employer.example:8080
+    no_proxy: .employer.example,localhost,127.0.0.1
+
+# --- window ------------------------------------------------------------------
+# profiles: [window]
+#
+# vars:
+#   # only if the Windows user is not the WSL user
+#   windows_home: /mnt/c/Users/me
+#   work:
+#     # hosts VS Code may open UNC paths on; leave out for none
+#     unc_hosts: [files.employer.example]
+#     # the Cloud Workstation that `ws` and `wst` in the PowerShell profile connect to
+#     workstation:
+#       project: my-gcp-project
+#       region: europe-west3
+#       cluster: my-workstation-cluster
+#       config: my-workstation-config
+#       name: my-workstation

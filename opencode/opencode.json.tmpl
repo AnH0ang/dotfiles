@@ -1,0 +1,46 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "model": "google/gemini-3.8-flash",
+    "provider": {
+        "google": {
+            "options": {
+                "projectId": "{{ work.gcp_project }}"
+            },
+            "models": {
+                "gemini-3.8-flash": {
+                    "name": "Gemini 3.8 Flash"
+                }
+            }
+        }
+    },
+    "plugins": [
+        "github:michael-denyer/pstack-claude#main",
+        "opencode-gemini-auth@latest"
+    ],
+    "instructions": [
+        "{{ repo }}/opencode/pstack-models.md"
+    ],
+    "mcp": {
+        "playwright": {
+            "type": "local",
+            "command": [
+                "npx",
+                "-y",
+                "@playwright/mcp@latest",
+                "--headless",
+                "--isolated",
+                "--no-sandbox"
+            ],
+            "environment": {
+                "NPM_CONFIG_GLOBALCONFIG": "/etc/npmrc",
+                "NODE_EXTRA_CA_CERTS": "/etc/ssl/certs/ca-certificates.crt",
+                "http_proxy": "{{ work.proxy }}",
+                "https_proxy": "{{ work.proxy }}",
+                "HTTP_PROXY": "{{ work.proxy }}",
+                "HTTPS_PROXY": "{{ work.proxy }}",
+                "no_proxy": "{{ work.no_proxy }}",
+                "NO_PROXY": "{{ work.no_proxy }}"
+            }
+        }
+    }
+}

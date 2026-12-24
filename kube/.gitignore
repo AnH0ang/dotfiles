@@ -1,0 +1,3 @@
+# kubectl keeps its state here (~/.kube links to this directory): none of it is tracked.
+*
+!.gitignore

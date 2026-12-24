@@ -1,0 +1,19 @@
+# mise and the other user binaries live in ~/.local/bin. A login over ssh
+# starts fish without it, and without the Go toolchain of the image.
+fish_add_path -g $HOME/.local/bin
+fish_add_path --path --append /usr/local/go/bin
+
+# pnpm
+set -gx PNPM_HOME $HOME/.local/share/pnpm
+fish_add_path -g $PNPM_HOME/bin        # fish_add_path skips duplicates itself
+
+# SDKMAN: add the "current" bin dir of each installed tool to PATH
+set -gx SDKMAN_DIR $HOME/.sdkman
+for dir in $SDKMAN_DIR/candidates/*/current/bin
+    fish_add_path -g $dir
+end
+test -d $SDKMAN_DIR/candidates/java/current
+and set -gx JAVA_HOME $SDKMAN_DIR/candidates/java/current
+
+# NVM (see notes: nvm.sh itself does not work in fish)
+set -gx NVM_DIR $HOME/.nvm
