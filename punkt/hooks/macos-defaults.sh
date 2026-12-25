@@ -52,7 +52,6 @@ defaults write com.jetbrains.intellij ApplePressAndHoldEnabled -bool false
 defaults write com.jetbrains.intellij.ce ApplePressAndHoldEnabled -bool false
 defaults write com.citrix.receiver.nomas ApplePressAndHoldEnabled -bool false
 defaults write com.citrix.receiver.icaviewer.mac ApplePressAndHoldEnabled -bool false
-defaults write com.apple.ScreenSharing ApplePressAndHoldEnabled -bool false
 defaults write md.obsidian ApplePressAndHoldEnabled -bool false
 defaults delete -g ApplePressAndHoldEnabled
 
@@ -71,21 +70,6 @@ defaults write com.apple.screencapture location -string "${HOME}/Screenshots"
 
 # Save screenshots in PNG format (other options: BMP, GIF, JPG, PDF, TIFF)
 defaults write com.apple.screencapture type -string "png"
-
-# ------------------------ Mail ------------------------
-echo "Configure Mail..."
-
-# Always include the whole message in the reply
-defaults write com.apple.mail AlwaysIncludeOriginalMessage -int 1
-
-# Mark the whole conversation as read
-defaults write com.apple.mail ConversationViewMarkAllAsRead -int 1
-
-# Have the newest message at the top
-defaults write com.apple.mail ConversationViewSortDescending -int 1
-
-# Show 3 lines of the message in the snippet
-defaults write com.apple.mail NumberOfSnippetLines -int 3
 
 # ------------------------ Finder ------------------------
 echo "Configure Finder..."
