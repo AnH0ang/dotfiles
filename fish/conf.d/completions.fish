@@ -46,3 +46,10 @@ if command -q marimo
         _MARIMO_COMPLETE=fish_source marimo >"$cache_file"
     end
 end
+
+if command -q punkt
+    set cache_file "$completions_dir/punkt.fish"
+    if not test -f "$cache_file"
+        punkt completions fish >"$cache_file"
+    end
+end
