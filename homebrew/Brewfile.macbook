@@ -12,14 +12,14 @@ brew "bat"
 brew "bottom"
 # Multi-shell multi-command argument completer
 brew "carapace"
-# Manage your dotfiles across multiple diverse machines, securely
-brew "chezmoi"
 # GNU multiple precision arithmetic library
 brew "gmp"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
 # Apjanke's fork of the classic cowsay project
 brew "cowsay"
+# Pack, ship and run any application as a lightweight container
+brew "docker"
 # More intuitive version of du in rust
 brew "dust"
 # Modern, maintained replacement for ls
@@ -50,8 +50,6 @@ brew "gnupg"
 brew "graphviz"
 # Improved top (interactive process viewer)
 brew "htop"
-# Apache HTTP server
-brew "httpd"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
 # LLVM's OpenMP runtime library
@@ -72,8 +70,6 @@ brew "pandoc"
 brew "poppler"
 # Modern replacement for ps written in Rust
 brew "procs"
-# Fast, efficient and secure backup program
-brew "restic"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Utility that provides fast incremental file transfer
@@ -82,8 +78,6 @@ brew "rsync"
 brew "sd"
 # Cross-shell prompt for astronauts
 brew "starship"
-# Easiest, most secure way to use WireGuard and 2FA
-brew "tailscale"
 # Program that allows you to count code, quickly
 brew "tokei"
 # Upgrade all the things
@@ -108,8 +102,6 @@ brew "zoxide"
 cask "1password"
 # Command-line interface for 1Password
 cask "1password-cli"
-# Chromium based browser
-cask "arc"
 # Managed desktop virtualization solution
 cask "citrix-workspace"
 # Anthropic's official Claude AI desktop app
@@ -132,12 +124,6 @@ cask "font-jetbrains-mono-nerd-font"
 cask "font-sf-mono"
 # San Francisco system typeface for Apple platforms
 cask "font-sf-pro"
-# Terminal emulator that uses platform-native UI and GPU acceleration
-cask "ghostty"
-# Git client focusing on productivity
-cask "gitkraken"
-# CLI for GitKraken
-cask "gitkraken-cli"
 # Web browser
 cask "google-chrome"
 # Keyboard customiser
@@ -146,16 +132,10 @@ cask "karabiner-elements"
 cask "moneymoney"
 # App to write, plan, collaborate, and get organised
 cask "notion"
-# WebKit based web browser
-cask "orion"
 # Control your tools with a few keystrokes
 cask "raycast"
 # PDF reader and note-taking application
 cask "skim"
-# Mesh VPN based on WireGuard
-cask "tailscale-app"
-# Desktop client for Telegram messenger
-cask "telegram-desktop"
 # Open-source code editor
 cask "visual-studio-code"
 # Native desktop client for WhatsApp
@@ -173,7 +153,6 @@ vscode "bradlc.vscode-tailwindcss"
 vscode "charliermarsh.ruff"
 vscode "docker.docker"
 vscode "eamodio.gitlens"
-vscode "esbenp.prettier-vscode"
 vscode "meta.pyrefly"
 vscode "ms-azuretools.vscode-containers"
 vscode "ms-azuretools.vscode-docker"
@@ -196,4 +175,3 @@ vscode "vscodevim.vim"
 vscode "vspacecode.vspacecode"
 vscode "vspacecode.whichkey"
 vscode "yzhang.markdown-all-in-one"
-uv "maturin"
